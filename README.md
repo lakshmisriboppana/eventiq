@@ -53,7 +53,7 @@ After submission, EventIQ provides:
 ## Installation & Setup
 
 ### 1. Clone the Repository
-git clone https://github.com/your-username/eventiq.git
+git clone https://github.com/lakshmisriboppana/eventiq.git
 
 cd eventiq
 ### 2. Install Dependencies
