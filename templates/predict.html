@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict Attendance | EventIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }}">
+</head>
+<body class="predict-page">
+  <header class="site-header">
+    <div class="nav-shell">
+      <a href="/" class="brand">EventIQ</a>
+
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict" class="active-link">Predict</a>
+      </nav>
+
+      <a href="/" class="nav-cta secondary-nav-btn">Back Home</a>
+    </div>
+  </header>
+
+  <main class="predict-main">
+    <section class="page-intro">
+      <div class="page-intro-shell">
+        <span class="section-badge">Prediction Form</span>
+        <h1>Enter your event details</h1>
+        <p>
+          Fill in the details below to estimate attendance and discover venue recommendations.
+        </p>
+      </div>
+    </section>
+
+    <section class="predict-layout">
+      <div class="predict-shell">
+        <div class="form-card">
+          <div class="card-head">
+            <h2>Event Information</h2>
+            <p>Provide the event inputs required by the prediction model.</p>
+          </div>
+
+          <div id="messageBox" class="message hidden"></div>
+
+          <form id="predictionForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="event_type">Event Type</label>
+                <select id="event_type" name="event_type" required>
+                  <option value="">Select event type</option>
+                  <option value="concert">Concert</option>
+                  <option value="conference">Conference</option>
+                  <option value="workshop">Workshop</option>
+                  <option value="seminar">Seminar</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="corporate">Corporate</option>
+                  <option value="festival">Festival</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="visibility">Promotion Level</label>
+                <select id="visibility" name="visibility" required>
+                  <option value="">Select visibility</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="expected_invitees">Expected Invitees</label>
+                <input type="number" id="expected_invitees" name="expected_invitees" placeholder="e.g. 250" required>
+              </div>
+
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="e.g. Mumbai" required>
+              </div>
+
+              <div class="form-group">
+                <label for="preferred_area">Preferred Area</label>
+                <input type="text" id="preferred_area" name="preferred_area" placeholder="e.g. Andheri">
+              </div>
+
+              <div class="form-group">
+                <label for="event_datetime">Event Date & Time</label>
+                <input type="datetime-local" id="event_datetime" name="event_datetime" required>
+              </div>
+
+              <div class="form-group">
+                <label for="indoor_outdoor">Event Format</label>
+                <select id="indoor_outdoor" name="indoor_outdoor" required>
+                  <option value="">Select format</option>
+                  <option value="indoor">Indoor</option>
+                  <option value="outdoor">Outdoor</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ticket_type">Ticket Type</label>
+                <select id="ticket_type" name="ticket_type" required>
+                  <option value="">Select ticket type</option>
+                  <option value="free">Free</option>
+                  <option value="paid">Paid</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ticket_price">Ticket Price</label>
+                <input type="number" id="ticket_price" name="ticket_price" placeholder="e.g. 499" min="0">
+              </div>
+
+              <div class="form-group">
+                <label for="budget_max">Maximum Budget</label>
+                <input type="number" id="budget_max" name="budget_max" placeholder="e.g. 100000" min="0" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submitBtn" class="btn btn-primary btn-full-mobile">
+                Predict Attendance
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="info-card">
+          <div class="card-head">
+            <h2>What you’ll get</h2>
+            <p>Once you submit the form, the app will generate:</p>
+          </div>
+
+          <div class="side-list">
+            <div class="side-item">
+              <span class="side-dot"></span>
+              <div>
+                <h4>Attendance range</h4>
+                <p>Low, expected, and high turnout estimates.</p>
+              </div>
+            </div>
+
+            <div class="side-item">
+              <span class="side-dot"></span>
+              <div>
+                <h4>Confidence level</h4>
+                <p>A simple indicator of model confidence.</p>
+              </div>
+            </div>
+
+            <div class="side-item">
+              <span class="side-dot"></span>
+              <div>
+                <h4>Venue suggestions</h4>
+                <p>Matching venues with reasons and possible risks.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-shell hidden">
+      <div class="results-head">
+        <span class="section-badge">Results</span>
+        <h2>Prediction Results</h2>
+        <p>Your estimated turnout and venue recommendations appear below.</p>
+      </div>
+
+      <div class="prediction-grid">
+        <div class="result-card">
+          <p class="result-label">Low Estimate</p>
+          <h3 id="predictedLow">-</h3>
+          <span class="result-subtext">Minimum likely attendance</span>
+        </div>
+
+        <div class="result-card">
+          <p class="result-label">Expected Attendance</p>
+          <h3 id="predictedExpected">-</h3>
+          <span class="result-subtext">Most likely turnout</span>
+        </div>
+
+        <div class="result-card">
+          <p class="result-label">High Estimate</p>
+          <h3 id="predictedHigh">-</h3>
+          <span class="result-subtext">Upper turnout possibility</span>
+        </div>
+
+        <div class="result-card">
+          <p class="result-label">Confidence</p>
+          <h3 id="confidenceLevel">-</h3>
+          <span class="result-subtext">Prediction confidence level</span>
+        </div>
+      </div>
+
+      <div class="venues-section">
+        <div class="venues-head">
+          <h3>Recommended Venues</h3>
+          <p>Suggestions are ranked based on fit and event constraints.</p>
+        </div>
+
+        <div id="venueList" class="venue-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>EventIQ — Smart event planning experience</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='assets/app.js') }}"></script>
+</body>
+</html>

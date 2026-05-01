@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventIQ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a href="/" class="brand">EventIQ</a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+      </nav>
+
+      <a href="/predict" class="nav-cta">Try Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <h1>EventIQ</h1>
+          <h2>Predict attendance and choose better venues with confidence.</h2>
+          <p>
+            EventIQ helps event organizers estimate turnout, understand attendance ranges,
+            and discover venue options based on event details, audience size, format, and budget.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/predict" class="btn btn-primary">Start Prediction</a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+          <div class="dashboard-preview">
+            <div class="preview-card preview-main">
+              <p class="mini-label">Expected Attendance</p>
+              <h3>240</h3>
+              <span class="mini-trend positive">High confidence</span>
+            </div>
+
+            <div class="preview-grid">
+              <div class="preview-card">
+                <p class="mini-label">Low</p>
+                <h4>190</h4>
+              </div>
+              <div class="preview-card">
+                <p class="mini-label">High</p>
+                <h4>290</h4>
+              </div>
+              <div class="preview-card wide">
+                <p class="mini-label">Recommended Venue</p>
+                <h4>Skyline Convention Hall</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="content-section">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-badge">Features</span>
+          <h2>What this web app does</h2>
+          <p>
+            It helps event planners make informed decisions before finalizing venue bookings and event logistics.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Attendance Prediction</h3>
+            <p>
+              Estimate likely turnout using event details such as invitees, visibility, ticket type, price, and city.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Venue Recommendation</h3>
+            <p>
+              Get venue suggestions that better match your expected crowd size, event format, and location needs.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Confidence Indicator</h3>
+            <p>
+              View whether the prediction is low, medium, or high confidence for easier planning decisions.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Budget Awareness</h3>
+            <p>
+              Compare venue suitability while considering cost and reducing overbooking or underbooking risk.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section alt-bg">
+      <div class="section-shell">
+        <div class="section-heading">
+          <span class="section-badge">Process</span>
+          <h2>How it works</h2>
+          <p>A fast and simple workflow for organizers.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-no">01</div>
+            <h3>Enter event details</h3>
+            <p>
+              Add information like event type, audience size, city, budget, and ticketing details.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-no">02</div>
+            <h3>Generate prediction</h3>
+            <p>
+              The system estimates low, expected, and high attendance values along with confidence.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-no">03</div>
+            <h3>Review venues</h3>
+            <p>
+              Explore recommended venues and compare strengths, risks, and fit for your event.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-shell">
+        <div>
+          <span class="section-badge dark-badge">Ready to try?</span>
+          <h2>Move from guessing to planning smarter.</h2>
+          <p>
+            Open the prediction page and test your event idea with attendance forecasting and venue matching.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a href="/predict" class="btn btn-light">Go to Prediction Form</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>EventIQ — Event Attendance Prediction and Venue Recommendation System</p>
+  </footer>
+</body>
+</html>
+
